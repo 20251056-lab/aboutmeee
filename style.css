@@ -1,0 +1,393 @@
+/* 基礎設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Microsoft JhengHei';
+    background-color: #fdf6f0;
+    color: #4a4a4a;
+    line-height: 1.6;
+}
+
+/* 導覽列 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffe4e1;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff6f91;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #6b4e4e;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background-color: #ffb6c1;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* 主容器 */
+.container {
+    max-width: 1000px; /* 稍微加寬以容納四個卡片 */
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* 首頁主視覺 */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 30px;
+    padding: 3rem;
+    box-shadow: 0 10px 20px rgba(255, 182, 193, 0.2);
+    margin-bottom: 3rem;
+    gap: 2rem;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.main-title {
+    font-size: 3rem;
+    color: #ff6f91;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 0px #ffe4e1;
+}
+
+.sub-title {
+    font-size: 1.5rem;
+    color: #ffb6c1;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    color: #5a5a5a;
+    line-height: 1.8;
+}
+
+.hero-image {
+    position: relative;
+    flex: 0 0 250px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-pic {
+    width: 100%;
+    border-radius: 50%;
+    border: 8px solid #ffe4e1;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    object-fit: cover;
+}
+
+.sticker {
+    position: absolute;
+    bottom: -10px;
+    right: -20px;
+    background: #ffeb3b;
+    color: #333;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    transform: rotate(-5deg);
+}
+
+/* 資訊卡片 */
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.15);
+    border-bottom: 5px solid #ffb6c1;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #ff6f91;
+    margin-bottom: 0.5rem;
+}
+
+/* 產品頁 / 最愛頁 */
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #ff6f91;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 2.5rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 設定最小寬度300px，讓4個卡片能漂亮換行 */
+    gap: 2rem;
+}
+
+.product-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(255, 182, 193, 0.2);
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-card:hover {
+    transform: scale(1.03);
+}
+
+.product-card .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.product-card h3 {
+    color: #ff6f91;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.product-card p {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+/* 圖片幻燈片容器 */
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 250px;
+    height: 250px;
+    margin: 0 auto 1.5rem auto;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 4px solid #ffe4e1;
+}
+
+.slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.7);
+    color: #ff6f91;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    z-index: 10;
+}
+
+.slider-btn:hover {
+    background-color: white;
+}
+
+.slider-btn.prev {
+    left: 10px;
+}
+
+.slider-btn.next {
+    right: 10px;
+}
+
+/* 靜態圖片佔位符 */
+.static-img-container {
+    width: 100%;
+    max-width: 250px;
+    height: 150px;
+    margin: 0 auto 1.5rem auto;
+    border-radius: 15px;
+    background-color: #f5f5f5;
+    border: 4px dashed #ffe4e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-img {
+    color: #b0b0b0;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* 按鈕 */
+.btn {
+    background-color: #ffb6c1;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(255, 182, 193, 0.4);
+    width: 80%;
+}
+
+.btn:hover {
+    background-color: #ff6f91;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(255, 111, 145, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* 聯絡表單 (保持不變) */
+.contact-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 20px rgba(255, 182, 193, 0.2);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #ff6f91;
+    font-weight: bold;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #ffe4e1;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: #ffb6c1;
+}
+
+.submit-btn {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 0.8rem;
+}
+
+.form-message {
+    margin-top: 1rem;
+    text-align: center;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+/* 頁尾 */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #b0b0b0;
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
+
+/* 響應式設計 (手機版) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .hero-image {
+        flex: 0 0 auto;
+        width: 200px;
+    }
+
+    .main-title {
+        font-size: 2.5rem;
+    }
+}
