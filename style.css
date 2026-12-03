@@ -54,7 +54,7 @@ body {
 
 /* 主容器 */
 .container {
-    max-width: 1000px; /* 稍微加寬以容納四個卡片 */
+    max-width: 1100px;
     margin: 2rem auto;
     padding: 0 1.5rem;
 }
@@ -166,8 +166,9 @@ body {
 
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 設定最小寬度300px，讓4個卡片能漂亮換行 */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
+    align-items: start;
 }
 
 .product-card {
@@ -182,8 +183,19 @@ body {
     align-items: center;
 }
 
+/* 寬版卡片 (給樂器和學校團隊用) */
+.wide-card {
+    grid-column: span 1;
+}
+
+@media (min-width: 900px) {
+    .wide-card {
+        grid-column: span 2;
+    }
+}
+
 .product-card:hover {
-    transform: scale(1.03);
+    transform: scale(1.02);
 }
 
 .product-card .icon {
@@ -202,6 +214,76 @@ body {
     margin-bottom: 1.5rem;
     font-size: 0.95rem;
     flex-grow: 1;
+}
+
+/* 樂器/團隊列表樣式 */
+.instrument-list {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 1.5rem;
+    background-color: #fcfcfc;
+    padding: 1rem;
+    border-radius: 15px;
+    border: 1px solid #ffe4e1;
+}
+
+/* 加上圖片的排版設定 */
+.instrument-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed #ffb6c1;
+}
+
+.instrument-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* 樂器圖片外框 */
+.instrument-img-wrapper {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #ffe4e1;
+    background-color: #fff;
+}
+
+.instrument-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.instrument-text {
+    flex: 1;
+}
+
+.instrument-item h4 {
+    color: #ff6f91;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+/* 小字體簡介 */
+.small-text {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* 手機版樂器排版調整 */
+@media (max-width: 600px) {
+    .instrument-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
 }
 
 /* 圖片幻燈片容器 */
@@ -265,7 +347,7 @@ body {
     right: 10px;
 }
 
-/* 靜態圖片佔位符 */
+/* 靜態圖片容器 (替換原本的虛線佔位符) */
 .static-img-container {
     width: 100%;
     max-width: 250px;
@@ -273,16 +355,17 @@ body {
     margin: 0 auto 1.5rem auto;
     border-radius: 15px;
     background-color: #f5f5f5;
-    border: 4px dashed #ffe4e1;
+    border: 4px solid #ffe4e1; /* 改為實線粉紅框 */
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
-.placeholder-img {
-    color: #b0b0b0;
-    font-weight: bold;
-    font-size: 1.2rem;
+.static-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* 按鈕 */
@@ -310,7 +393,7 @@ body {
     transform: translateY(0);
 }
 
-/* 聯絡表單 (保持不變) */
+/* 聯絡表單 */
 .contact-container {
     background: white;
     padding: 2.5rem;

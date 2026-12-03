@@ -7,10 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', function() {
             if (this.style.backgroundColor === 'rgb(255, 111, 145)') {
                 this.style.backgroundColor = '';
-                this.textContent = '❤️ 點讚';
+                this.textContent = '點讚';
             } else {
                 this.style.backgroundColor = '#ff6f91';
-                this.textContent = '🎉 已按讚！';
+                this.textContent = '已按讚！';
                 this.style.transform = 'scale(1.1)';
                 setTimeout(() => {
                     this.style.transform = 'scale(1)';
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             const name = document.getElementById('name').value;
-            formMessage.textContent = `謝謝你，${name}！你的訊息已經送出囉～ (我如果沒睡著的話會盡快回覆你 😴)`;
+            formMessage.textContent = `謝謝你，${name}！你的訊息已經送出囉～ (我如果沒睡著的話會盡快回覆你)`;
             formMessage.style.color = '#4caf50';
             contactForm.reset();
             setTimeout(() => {
@@ -38,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // 3. 處理圖片幻燈片 (支援多個獨立的 slider)
-// 紀錄每個 slider 目前顯示到第幾張圖
 const slideIndices = {
     'game-slider': 0,
     'food-slider': 0
